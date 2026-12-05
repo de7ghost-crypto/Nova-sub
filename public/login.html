@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login | Nova Sub</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body data-page="login">
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="topbar">
+    <div class="container">
+      <a class="brand" href="/" aria-label="Nova Sub home">Nova<b>Sub</b></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/signup.html">Sign up</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="auth-wrap">
+    <section class="card narrow" aria-labelledby="login-title">
+      <h1 id="login-title" class="auth-title">Welcome back</h1>
+
+      <form id="form" class="stack" novalidate>
+
+        <!-- Form level error, filled in by app.js -->
+        <div class="form-error hidden" role="alert" aria-live="assertive"></div>
+
+        <!-- Credentials -->
+        <div class="field">
+          <label for="identifier">Email or phone number</label>
+          <input id="identifier" name="identifier" type="text"
+                 autocomplete="username" required
+                 aria-describedby="identifier-err">
+          <span class="err" id="identifier-err" data-for="identifier" aria-live="polite"></span>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password"
+                 autocomplete="current-password" required
+                 aria-describedby="password-err">
+          <span class="err" id="password-err" data-for="password" aria-live="polite"></span>
+        </div>
+
+        <!-- Actions -->
+        <button class="btn block" type="submit">Login</button>
+
+        <p class="small"><a href="/forgot.html">Forgot password?</a></p>
+        <p class="muted small">New here? <a href="/signup.html">Create an account</a></p>
+      </form>
+    </section>
+  </main>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

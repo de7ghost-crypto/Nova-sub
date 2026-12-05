@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign up for Nova Sub</title>
+  <meta name="description" content="Create your Nova Sub account.">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body data-page="signup">
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="topbar">
+    <div class="container">
+      <a class="brand" href="/" aria-label="Nova Sub home">Nova<b>Sub</b></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/login.html">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="auth-wrap">
+    <section class="card narrow" aria-labelledby="signup-title">
+      <h1 id="signup-title" class="auth-title">Create your account</h1>
+
+      <form id="form" class="stack" novalidate>
+
+        <!-- Form level error, filled in by app.js -->
+        <div class="form-error hidden" role="alert" aria-live="assertive"></div>
+
+        <!-- Personal details -->
+        <div class="field">
+          <label for="full_name">Full name</label>
+          <input id="full_name" name="full_name" type="text"
+                 autocomplete="name" required
+                 aria-describedby="full_name-err">
+          <span class="err" id="full_name-err" data-for="full_name" aria-live="polite"></span>
+        </div>
+
+        <!-- Contact details -->
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email"
+                 autocomplete="email" required
+                 aria-describedby="email-err">
+          <span class="err" id="email-err" data-for="email" aria-live="polite"></span>
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone number</label>
+          <input id="phone" name="phone" type="tel" inputmode="tel"
+                 autocomplete="tel" placeholder="08031234567" required
+                 aria-describedby="phone-err">
+          <span class="err" id="phone-err" data-for="phone" aria-live="polite"></span>
+        </div>
+
+        <!-- Security -->
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password"
+                 autocomplete="new-password" required
+                 aria-describedby="password-err">
+          <span class="err" id="password-err" data-for="password" aria-live="polite"></span>
+        </div>
+
+        <div class="field">
+          <label for="confirm_password">Confirm password</label>
+          <input id="confirm_password" name="confirm_password" type="password"
+                 autocomplete="new-password" required
+                 aria-describedby="confirm_password-err">
+          <span class="err" id="confirm_password-err" data-for="confirm_password" aria-live="polite"></span>
+        </div>
+
+        <!-- Actions -->
+        <button class="btn block" type="submit">Create account</button>
+
+        <p class="muted small">Already registered? <a href="/login.html">Login</a></p>
+      </form>
+    </section>
+  </main>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

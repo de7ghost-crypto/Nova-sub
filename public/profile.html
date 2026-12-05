@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile | Nova Sub</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body data-page="profile">
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="topbar" id="topbar"></header>
+
+  <main id="main" class="app container">
+
+    <div class="page-title">
+      <h1>Profile</h1>
+    </div>
+
+    <div class="grid two">
+
+      <!-- Personal details -->
+      <form id="details" class="card stack" aria-labelledby="details-title" novalidate>
+        <h2 id="details-title">Your details</h2>
+
+        <!-- Form level error, filled in by app.js -->
+        <div class="form-error hidden" role="alert" aria-live="assertive"></div>
+
+        <!-- Read only, filled in by app.js -->
+        <div class="field">
+          <span class="label" id="email-label">Email</span>
+          <div id="email" class="muted" aria-labelledby="email-label"></div>
+        </div>
+
+        <div class="field">
+          <label for="full_name">Full name</label>
+          <input id="full_name" name="full_name" type="text"
+                 autocomplete="name" required
+                 aria-describedby="full_name-err">
+          <span class="err" id="full_name-err" data-for="full_name" aria-live="polite"></span>
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone number</label>
+          <input id="phone" name="phone" type="tel" inputmode="tel"
+                 autocomplete="tel" required
+                 aria-describedby="phone-err">
+          <span class="err" id="phone-err" data-for="phone" aria-live="polite"></span>
+        </div>
+
+        <button class="btn" type="submit">Save changes</button>
+      </form>
+
+      <!-- Change password -->
+      <form id="password" class="card stack" aria-labelledby="password-title" novalidate>
+        <h2 id="password-title">Change password</h2>
+
+        <!-- Form level error, filled in by app.js -->
+        <div class="form-error hidden" role="alert" aria-live="assertive"></div>
+
+        <div class="field">
+          <label for="current_password">Current password</label>
+          <input id="current_password" name="current_password" type="password"
+                 autocomplete="current-password" required
+                 aria-describedby="current_password-err">
+          <span class="err" id="current_password-err" data-for="current_password" aria-live="polite"></span>
+        </div>
+
+        <div class="field">
+          <label for="new_password">New password</label>
+          <input id="new_password" name="new_password" type="password"
+                 autocomplete="new-password" required
+                 aria-describedby="new_password-err">
+          <span class="err" id="new_password-err" data-for="new_password" aria-live="polite"></span>
+        </div>
+
+        <div class="field">
+          <label for="confirm_password">Confirm new password</label>
+          <input id="confirm_password" name="confirm_password" type="password"
+                 autocomplete="new-password" required
+                 aria-describedby="confirm_password-err">
+          <span class="err" id="confirm_password-err" data-for="confirm_password" aria-live="polite"></span>
+        </div>
+
+        <button class="btn" type="submit">Update password</button>
+      </form>
+
+    </div>
+
+  </main>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

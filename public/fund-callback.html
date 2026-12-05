@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Payment status | Nova Sub</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body data-page="callback">
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="topbar" id="topbar"></header>
+
+  <main id="main" class="app container">
+
+    <!-- Status card, replaced by app.js once the payment is confirmed or fails -->
+    <section class="card result" id="result" role="status" aria-live="polite" aria-busy="true">
+      <div class="icon" aria-hidden="true">⏳</div>
+      <h1>Confirming your payment</h1>
+      <p class="muted">This only takes a moment.</p>
+    </section>
+
+    <p class="right">
+      <a class="btn" href="/dashboard.html">Back to dashboard</a>
+    </p>
+
+  </main>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin | Nova Sub</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body data-page="admin">
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="topbar" id="topbar"></header>
+
+  <main id="main" class="app container">
+
+    <div class="page-title">
+      <h1>Admin</h1>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs" role="tablist" aria-label="Admin sections">
+      <button type="button" role="tab" id="tab-overview" data-tab="overview"
+              aria-controls="pane-overview" aria-selected="true">Overview</button>
+      <button type="button" role="tab" id="tab-users" data-tab="users"
+              aria-controls="pane-users" aria-selected="false">Users</button>
+      <button type="button" role="tab" id="tab-tx" data-tab="tx"
+              aria-controls="pane-tx" aria-selected="false">Transactions</button>
+      <button type="button" role="tab" id="tab-plans" data-tab="plans"
+              aria-controls="pane-plans" aria-selected="false">Data plans</button>
+    </div>
+
+    <!-- Overview -->
+    <section id="pane-overview" data-pane="overview"
+             role="tabpanel" aria-labelledby="tab-overview">
+      <div class="grid four" id="stats"></div>
+    </section>
+
+    <!-- Users -->
+    <section id="pane-users" data-pane="users" class="card hidden"
+             role="tabpanel" aria-labelledby="tab-users">
+      <div class="table-wrap">
+        <table aria-label="Users">
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Name</th>
+              <th scope="col">Email</th>
+              <th scope="col">Phone</th>
+              <th scope="col">Balance</th>
+              <th scope="col">Role</th>
+              <th scope="col">Joined</th>
+              <th scope="col"><span class="sr-only">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody id="users"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Transactions -->
+    <section id="pane-tx" data-pane="tx" class="card hidden"
+             role="tabpanel" aria-labelledby="tab-tx">
+      <div class="table-wrap">
+        <table aria-label="Transactions">
+          <thead>
+            <tr>
+              <th scope="col">Date</th>
+              <th scope="col">User</th>
+              <th scope="col">Type</th>
+              <th scope="col">Network</th>
+              <th scope="col">Plan / note</th>
+              <th scope="col">Phone</th>
+              <th scope="col">Amount</th>
+              <th scope="col">Status</th>
+              <th scope="col">Reference</th>
+              <th scope="col"><span class="sr-only">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody id="tx"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Data plans -->
+    <section id="pane-plans" data-pane="plans" class="card hidden"
+             role="tabpanel" aria-labelledby="tab-plans">
+      <div class="page-title">
+        <h2>Data plans</h2>
+        <button class="btn small" id="addPlan" type="button">Add plan</button>
+      </div>
+      <p class="muted small">
+        Vendor code is your provider's plan code (for VTpass, the variation code).
+        In live mode, plans without one cannot be bought.
+      </p>
+      <div class="table-wrap">
+        <table aria-label="Data plans">
+          <thead>
+            <tr>
+              <th scope="col">Network</th>
+              <th scope="col">Plan</th>
+              <th scope="col">Size</th>
+              <th scope="col">Price</th>
+              <th scope="col">Validity</th>
+              <th scope="col">Vendor code</th>
+              <th scope="col">Status</th>
+              <th scope="col"><span class="sr-only">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody id="plans"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Dialog: adjust wallet -->
+    <dialog id="walletDlg" aria-labelledby="walletTitle">
+      <form id="walletForm" class="stack">
+        <h2 id="walletTitle">Adjust wallet</h2>
+        <p class="muted" id="walletWho"></p>
+
+        <div class="field">
+          <label for="wAction">Action</label>
+          <select id="wAction" name="action">
+            <option value="credit">Fund (add money)</option>
+            <option value="debit">Deduct (remove money)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="wAmount">Amount (₦)</label>
+          <input id="wAmount" name="amount" type="number" inputmode="numeric"
+                 min="1" step="1" required>
+        </div>
+
+        <div class="field">
+          <label for="wNote">Note (optional)</label>
+          <input id="wNote" name="note" type="text" maxlength="120">
+        </div>
+
+        <div class="actions">
+          <button class="btn secondary" id="walletCancel" type="button">Cancel</button>
+          <button class="btn" type="submit">Apply</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Dialog: add or edit plan -->
+    <dialog id="planDlg" aria-labelledby="planTitle">
+      <form id="planForm" class="stack">
+        <h2 id="planTitle">Add plan</h2>
+
+        <div class="field">
+          <label for="pNet">Network</label>
+          <select id="pNet" name="network">
+            <option value="MTN">MTN</option>
+            <option value="AIRTEL">Airtel</option>
+            <option value="GLO">Glo</option>
+            <option value="9MOBILE">9mobile</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="pName">Plan name</label>
+          <input id="pName" name="plan_name" type="text" placeholder="Monthly" required>
+        </div>
+
+        <div class="field">
+          <label for="pSize">Size</label>
+          <input id="pSize" name="size" type="text" placeholder="2GB" required>
+        </div>
+
+        <div class="field">
+          <label for="pPrice">Price (₦)</label>
+          <input id="pPrice" name="price" type="number" inputmode="numeric"
+                 min="1" step="1" required>
+        </div>
+
+        <div class="field">
+          <label for="pValid">Validity</label>
+          <input id="pValid" name="validity" type="text" placeholder="30 days" required>
+        </div>
+
+        <div class="field">
+          <label for="pVendor">Vendor code</label>
+          <input id="pVendor" name="vendor_code" type="text">
+        </div>
+
+        <div class="field">
+          <label for="pStatus">Status</label>
+          <select id="pStatus" name="status">
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+          </select>
+        </div>
+
+        <div class="actions">
+          <button class="btn secondary" id="planCancel" type="button">Cancel</button>
+          <button class="btn" type="submit">Save plan</button>
+        </div>
+      </form>
+    </dialog>
+
+  </main>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

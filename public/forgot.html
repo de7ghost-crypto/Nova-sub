@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reset password | Nova Sub</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body data-page="forgot">
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="topbar">
+    <div class="container">
+      <a class="brand" href="/" aria-label="Nova Sub home">Nova<b>Sub</b></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/login.html">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="auth-wrap">
+    <section class="card narrow" aria-labelledby="title">
+      <h1 id="title" class="auth-title">Reset your password</h1>
+
+      <!-- Step 1: request a reset link -->
+      <form id="reqForm" class="stack" aria-labelledby="title" novalidate>
+        <div class="form-error hidden" role="alert" aria-live="assertive"></div>
+
+        <p class="muted" id="req-help">Enter your email and we will send you a reset link.</p>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email"
+                 autocomplete="email" required
+                 aria-describedby="req-help email-err">
+          <span class="err" id="email-err" data-for="email" aria-live="polite"></span>
+        </div>
+
+        <button class="btn block" type="submit">Send reset link</button>
+      </form>
+
+      <!-- Step 2: choose a new password, shown by app.js when a reset token is present -->
+      <form id="resetForm" class="stack hidden" aria-labelledby="title" novalidate>
+        <div class="form-error hidden" role="alert" aria-live="assertive"></div>
+
+        <div class="field">
+          <label for="password">New password</label>
+          <input id="password" name="password" type="password"
+                 autocomplete="new-password" required
+                 aria-describedby="password-err">
+          <span class="err" id="password-err" data-for="password" aria-live="polite"></span>
+        </div>
+
+        <button class="btn block" type="submit">Save new password</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
